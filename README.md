@@ -1,12 +1,14 @@
-# amazon-market-insights · 亚马逊选品与竞品洞察
+# Amazon Product Research Skill · 亚马逊选品与竞品分析
 
-维护者：[kris](https://github.com/KrisWuli006) · [技能说明](SKILL.md) · [配套技能：商品视觉设计](https://github.com/KrisWuli006/commerce-visual-studio)
+维护者：[kris](https://github.com/KrisWuli006) · [技能说明](SKILL.md) · [配套技能：电商主图与详情页](https://github.com/KrisWuli006/ecommerce-product-image-skill)
 
-**从 ASIN、品类或搜索词出发，核对竞品页面和评论，给出有证据的选品判断。**
+**决定一款商品值不值得做。** 给 Codex 一组 ASIN、同周期销售额或带标签的评论，核对竞品 Listing、搜索关键词和买家反馈。用本地脚本计算品牌集中度与评论提及率，生成选品报告。
+
+Amazon product research for sellers: competitor listings, keyword research, review analysis and offline market reports.
 
 **先跑一个例子：** [查看输入](cup-sample.json) · [查看报告](report.md) · [运行测试](#测试)。在仓库根目录运行，离线可用，无需 API Key。
 
-[![License](https://img.shields.io/github/license/KrisWuli006/amazon-market-insights?logo=github)](LICENSE)
+[![License](https://img.shields.io/github/license/KrisWuli006/amazon-product-research-skill?logo=github)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)](scripts/insights.py)
 [![Agent Skill](https://img.shields.io/badge/Agent-Skill-4359E6)](SKILL.md)
 
@@ -182,11 +184,17 @@ python3 scripts/insights.py references/example.json
 
 ## 两个技能怎么配合
 
-把「难清洗」留在研究记录中。确认自家杯盖确实可拆卸后，才把「杯盖可拆卸」交给视觉技能，安排开盖特写和分离展示。 [查看随行杯九张案例图](https://github.com/KrisWuli006/commerce-visual-studio)
+把「难清洗」留在研究记录中。确认自家杯盖确实可拆卸后，才把「杯盖可拆卸」交给视觉技能，安排开盖特写和分离展示。 [查看随行杯九张案例图](https://github.com/KrisWuli006/ecommerce-product-image-skill)
 
 ## 安装
 
-把本目录复制到宿主的技能目录（例如 `~/.codex/skills/amazon-market-insights`）并在项目索引中登记。目录自带 SKILL.md、references/ 与 scripts/，无需安装服务或联网。
+在 Codex 中使用，可将整个仓库克隆到同名技能目录。已安装旧版的用户请先备份旧目录，并将项目中固定的技能名更新为 `amazon-product-research-skill`，避免同时启用两个版本。
+
+```sh
+git clone https://github.com/KrisWuli006/amazon-product-research-skill.git "$HOME/.codex/skills/amazon-product-research-skill"
+```
+
+离线示例使用 Python 3.9+，无需 API Key。保持 `SKILL.md`、`references/` 与 `scripts/` 的相对位置不变。
 
 ## 输入和输出
 

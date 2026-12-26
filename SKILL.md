@@ -1,9 +1,9 @@
 ---
-name: amazon-market-insights
-description: 研究亚马逊站点的商品、品类和市场机会。按 ASIN、品类或产品关键词分析竞品 Listing、搜索词与评论痛点，给出可追溯的选品判断。仅制作商品图片时不使用。
+name: amazon-product-research-skill
+description: 亚马逊选品、ASIN 竞品分析、品类筛选、关键词研究和买家评论分析。按站点、来源与周期核对 Amazon Listing 和数据，输出选品判断；用本地样本生成品牌集中度与评论主题报告。仅制作商品图片时不使用。
 ---
 
-# 亚马逊选品与竞品洞察
+# 亚马逊选品与竞品分析
 
 先识别站点、对象、时间范围和决策问题。站点不明时不默认 US。使用用户提供的表格、评论、商品页或已连接的只读数据源。不得把参考文档中的数字当成实测结果。每条数据记录来源、时间、样本量及单位；无数据时列出缺项，不做排名。
 
@@ -31,7 +31,7 @@ description: 研究亚马逊站点的商品、品类和市场机会。按 ASIN�
 
 ## 离线工具
 
-用 Python 3.9+ 运行本目录 scripts/insights.py，输入 JSON 文件路径，输出 JSON 到标准输出。示例见references/example.json。支持评论归纳及品牌集中度；其他分析按上表执行。联合任务将 handoff 交给 commerce-visual-studio。只将自有商品资料证实的属性放入 verified_facts，竞品痛点只作为构图假设。
+用 Python 3.9+ 运行本目录 scripts/insights.py，输入 JSON 文件路径，输出 JSON 到标准输出。示例见references/example.json。支持评论归纳及品牌集中度；其他分析按上表执行。联合任务将 handoff 交给 ecommerce-product-image-skill。只将自有商品资料证实的属性放入 verified_facts，竞品痛点只作为构图假设。
 
 商品样本必须声明 currency；行级 currency 和 period 省略时继承全局值。品牌按去空白、忽略大小写的原名聚合，不合并别名。检查 warnings，重叠主题须核实后再交接。
 
