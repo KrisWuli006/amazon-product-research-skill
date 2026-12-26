@@ -1,6 +1,6 @@
 # amazon-market-insights · 亚马逊选品与竞品洞察
 
-维护者：[kris](https://github.com/KrisWuli006) · [技能说明](SKILL.md) · [上游与改动](SOURCES.md) · [配套技能：商品视觉设计](https://github.com/KrisWuli006/commerce-visual-studio)
+维护者：[kris](https://github.com/KrisWuli006) · [技能说明](SKILL.md) · [配套技能：商品视觉设计](https://github.com/KrisWuli006/commerce-visual-studio)
 
 **从 ASIN、品类或搜索词出发，核对竞品页面和评论，给出有证据的选品判断。**
 
@@ -251,4 +251,4 @@ python3 -B test_report.py
 
 ## 许可
 
-本项目采用 [MIT License](LICENSE)。参考 [liangdabiao/amazon-sorftime-research-MCP-skill](https://github.com/liangdabiao/amazon-sorftime-research-MCP-skill) 的工作流，具体版本与实现差异见 [SOURCES.md](SOURCES.md)。
+本项目采用 [MIT License](LICENSE)。
