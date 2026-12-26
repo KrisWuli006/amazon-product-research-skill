@@ -10,15 +10,92 @@
 [![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)](scripts/insights.py)
 [![Agent Skill](https://img.shields.io/badge/Agent-Skill-4359E6)](SKILL.md)
 
-## 随行杯选品 · 从 12 个商品到一张详情图
+## 五条研究主线
 
-**美国站虚构样本** · 9 个品牌 · 22 条评论记录 · 统一周期与币种 USD。
+**一款随行杯，值不值得为清洗体验改模？** 先做拆洗对照测试，暂缓改模。20 条评论中有 8 条提到难清洗，但没有评论原文能说明问题出在哪个部位。
 
-[原始样本](cup-sample.json) · [完整报告](report.md) · [计算结果](summary.json) · [报告脚本](report.py)
+[单品拆解](#单品拆解) · [品类筛选](#品类筛选) · [搜索词研究](#搜索词研究) · [评论分析](#评论分析) · [产品机会](#产品机会) · [离线复算](#离线复算)
 
-### 竞争有多集中？
+> 美国站虚构案例。品牌和评论数据可用[样本](cup-sample.json)复算。商品图为 AI 示意图，搜索词、成本和试验门槛为演示假设。
 
-![样本品牌销售额，前三名分别为 8000、5000、3000 美元](sales.svg)
+### 单品拆解
+
+![商品页核对：样本只确认杯盖可拆卸，木纹不证明杯盖是实木](guide-listing.jpg)
+
+**商品标题可以写什么？** 在[样本](cup-sample.json)的 `verified_facts` 里，只有「杯盖可拆卸」。标题可写「可拆盖随行杯」。要写「实木杯盖」，先向供应商索取这个型号的材质表。
+
+拿到商品页后，先锁定站点、ASIN、颜色和容量，再逐条核对标题、五点描述与实物，避免把另一款的参数写进来。[单品核对清单](references/amazon-analyse.md)
+
+### 品类筛选
+
+![样本销售额 2 万美元，A、B、C 品牌分别占 40%、25%、15%，其他六家共占 20%](guide-mix.jpg)
+
+**按商品排，还是按品牌排？** 12 个商品里，销售额最高的三款分别是 A 的 5,400 美元、B 的 4,100 美元和 A 的 2,600 美元。直接相加只得到 **60.5%**，而且 A 出现了两次。
+
+先合并同品牌的商品，A、B、C 分别为 8,000、5,000、3,000 美元。前三品牌占样本销售额 **80%**。缺少全类目覆盖率和历史数据，暂时不能判断市场规模或增速。[查看九个品牌明细](report.md#品牌明细) · [品类筛选清单](references/category-selection.md)
+
+### 搜索词研究
+
+![travel mug 可作标题候选，for office 指办公场景，leakproof 需要防漏测试](guide-kw.jpg)
+
+**搜索词能用来选镜头，也可能包含产品承诺。** 例如，看到 `travel mug for office`，可以安排一张办公桌使用图。看到 `leakproof travel mug`，先找防漏测试结果，不能仅凭杯盖能拧紧就写「防漏」。
+
+换成自己的词表时，保留原词、来源和周期，分别记录自然搜索与广告表现。没有点击和订单数据时，只判断相关性，不推测转化率。[搜索词清单](references/keyword-research.md)
+
+### 评论分析
+
+![22 条记录去重后有 20 条评论。难清洗 8 条，杯盖难拧 5 条，杯身太宽 4 条，携带不便 3 条，颜色偏差 2 条](guide-voice.jpg)
+
+**「难清洗」8 条，加上「杯盖难拧」5 条，是 13 条投诉吗？** 这两个标签只涉及 **8 条不同评论**。在[原始记录](cup-sample.json)中，`r01` 至 `r05` 同时带有两个标签，`r06` 至 `r08` 只提到难清洗。
+
+去掉重复的 `r01` 和 `r02`，保留 12 条无标签评论，分母是 20。**8 ÷ 20 = 40%**，这是样本提及率。要判断是不是螺纹藏污，还得回查原文，分别检查杯口、螺纹和杯盖。[评论分析清单](references/review-analysis.md)
+
+### 产品机会
+
+![单件实收 25 美元、固定投入 600 美元。成本从 19 美元升至 21 美元时，保本量从 100 件升到 150 件](guide-cost.jpg)
+
+**如果只能卖出 120 件，值得改模吗？** 假设改模固定投入 600 美元，每件实收 25 美元。把货品、运输、平台、广告和预期退货成本都计入单件变动成本：
+
+| 单件变动成本 | 每件可用于回本 | 保本销量 | 售出 120 件后，扣除固定投入 |
+| ---: | ---: | ---: | ---: |
+| $19 | $6 | 100 件 | **+$120** |
+| $20 | $5 | 120 件 | **$0** |
+| $21 | $4 | 150 件 | **−$120** |
+
+这组假设下，**每件 20 美元是保本成本上限**。先用样品做验证：让 10 人交替试洗新旧款，记录耗时和残留。至少 8 人洗得更快且残留不增加，再核对供应商报价与可售数量。若报价核算后每件成本为 21 美元，120 件订单仍不足以回本。[产品机会清单](references/product-research.md)
+
+<details>
+<summary>展开计算方法与五条研究命令</summary>
+
+保本量 = 固定投入 ÷（单件实收 − 单件变动成本），结果向上取整。若单件实收不高于变动成本，增加销量也无法收回这笔固定投入。成本表是本文的手算示例。
+
+以下命令分别显示核对清单，不会抓取亚马逊数据：
+
+```sh
+python3 scripts/insights.py --route amazon-analyse
+python3 scripts/insights.py --route category-selection
+python3 scripts/insights.py --route keyword-research
+python3 scripts/insights.py --route review-analysis
+python3 scripts/insights.py --route product-research
+```
+
+</details>
+
+## 离线复算
+
+[样本 JSON](cup-sample.json) · [完整报告](report.md) · [计算结果](summary.json) · [报告脚本](report.py)
+
+在仓库根目录运行。第一条命令打印摘要，第二条生成品牌销售额图、评论主题图、Markdown 报告和 JSON 摘要。
+
+```sh
+python3 scripts/insights.py cup-sample.json
+python3 report.py cup-sample.json my-report
+```
+
+输出目录 `my-report/` 已存在时脚本拒绝覆盖。换用自己的数据时，填写来源、周期、币种与商品。缺少品牌或销售额时，报告会列出缺失项，前三品牌份额返回 `null`；混用币种或重复 ASIN 会报错。
+
+<details>
+<summary>查看 9 个品牌的汇总与 5 个评论主题的分母</summary>
 
 | 品牌 | 样本销售额（USD） | 占比 |
 | --- | ---: | ---: |
@@ -26,12 +103,6 @@
 | B | 5,000 | 25% |
 | C | 3,000 | 15% |
 | 其余六个品牌 | 4,000 | 20% |
-
-品牌 A 的两款商品分别贡献 5,400 和 2,600 美元。按品牌汇总后，前三名合计 16,000 美元，占样本总额 20,000 美元的 **80%**。图中展示前八名，完整报告列出全部九个。要判断是否进入这个品类，还需核对样本覆盖率、历史趋势和实际成本。
-
-### 哪个问题值得先验证？
-
-![评论主题，难清洗 8 条，杯盖难拧 5 条，杯身太宽 4 条，携带不便 3 条，颜色偏差 2 条](reviews.svg)
 
 | 主题 | 去重评论数 | 占 20 条评论的比例 |
 | --- | ---: | ---: |
@@ -41,21 +112,12 @@
 | 携带不便 | 3 | 15% |
 | 颜色偏差 | 2 | 10% |
 
-`r01` 和 `r02` 各重复一次。去重后保留 20 条，包含 12 条无标签评论。每条评论可以有多个主题，所以各行比例相加超过 100%。样例使用预先标注的主题。实际调研时，先查原文，区分杯口、螺纹和密封圈的清洁问题。
+同一条评论可以涉及多个主题，因此各项占比相加可能超过 100%。[品牌图表](sales.svg) · [评论图表](reviews.svg)
 
-### 离线复算
-
-```sh
-python3 report.py cup-sample.json my-report
-python3 -B test_report.py
-```
-
-新目录 `my-report/` 包含两张 SVG、Markdown 报告和 JSON 摘要。目录已存在时拒绝覆盖。换成自己的数据时，复制样本并填写来源、周期、币种与商品。删掉一个销售额再运行，报告会列出缺失项并停止计算前三名份额。混用币种或重复 ASIN 会报错。
+</details>
 
 <details>
 <summary>四品牌小样本与去重示例</summary>
-
-
 
 > **样本前三品牌占 90%**。同一条评论出现两次，去重后只算一条。以下使用[虚构样本](references/example.json)，不代表真实市场份额。
 
@@ -125,112 +187,6 @@ python3 scripts/insights.py references/example.json
 ## 安装
 
 把本目录复制到宿主的技能目录（例如 `~/.codex/skills/amazon-market-insights`）并在项目索引中登记。目录自带 SKILL.md、references/ 与 scripts/，无需安装服务或联网。
-
-## 五条研究主线
-
-**从你手里的资料开始。** 只有一个商品页就做单品拆解。有一组同周期销售数据就看品类。拿到词表或评论，分别研究搜索意图和使用问题。准备打样时，再把需求和成本放在一起算。
-
-| 你想回答的问题 | 需要准备 | 操作清单 |
-| --- | --- | --- |
-| [这款杯子有哪些承诺能核实？](#单品拆解) | ASIN、变体、页面快照 | [amazon-analyse](references/amazon-analyse.md) |
-| [这个品类的销售集中在哪些品牌？](#品类筛选) | 取样规则、品牌、销售额、周期、币种 | [category-selection](references/category-selection.md) |
-| [买家用什么词找这款杯子？](#搜索词研究) | 原始词表、来源、商品属性 | [keyword-research](references/keyword-research.md) |
-| [买家提到的清洗问题出在哪里？](#评论分析) | 评论 ID、正文、星级、变体 | [review-analysis](references/review-analysis.md) |
-| [是否值得打样？](#产品机会) | 需求证据、报价、预算、最低利润要求 | [product-research](references/product-research.md) |
-
-以下五个例子沿用同一款随行杯。四张图来自[配套视觉项目](https://github.com/KrisWuli006/commerce-visual-studio)，品类对比图为本页新增。均为 AI 案例，点击可放大。销售额和评论计数来自[虚构样本](cup-sample.json)，搜索词、文案与成本另作演示。每条命令在仓库根目录运行，`--route` 打开核对清单，分析示例展示如何填写结论。
-
-### 单品拆解
-
-<a href="listing.png"><img src="listing.png" width="210" align="left" alt="奶白色直筒杯与浅木纹盖圈"></a>
-
-**从外观核实商品承诺**
-
-**输入**　记录站点、采集日期、ASIN 和颜色规格。保存标题、主图、五点描述和详情页，确认评论对应同一变体。
-
-**操作**　逐条对照文案与图片。把能看见的结构、需要规格表确认的材料和需要实测的性能分别登记。
-
-**示例结果**　假设标题写「木质杯盖」。图中只能看到木纹，材质待核实。若页面写「杯盖可拆卸」，补一张杯盖与杯身分开的照片，并用实物确认拆装方式。
-
-<br clear="all">
-
-```sh
-python3 scripts/insights.py --route amazon-analyse
-```
-
-### 品类筛选
-
-<a href="category.png"><img src="category.png" width="210" align="left" alt="三种不同造型的随行杯"></a>
-
-**比较三款随行杯的用途**
-
-**输入**　限定美国站、同一月份、美元销售额。图中三款杯子可按用途初筛，再核对容量和价格带。记录纳入条件，排除替换杯盖等配件。
-
-**操作**　按品牌汇总各个商品的销售额，确认每个 ASIN 只出现一次。计算前三品牌总额占样本总额的比例。
-
-**示例结果**　12 个商品归入 9 个品牌，前三名占 80%。缺少上期数据和成本，先补历史销量及报价。删去任一销售额后，脚本会列出缺失项，份额返回 `null`。
-
-<br clear="all">
-
-```sh
-python3 scripts/insights.py --route category-selection
-python3 report.py cup-sample.json category-report
-```
-
-### 搜索词研究
-
-<a href="keywords.png"><img src="keywords.png" width="210" align="left" alt="书桌旁的随行杯"></a>
-
-**从办公场景识别搜索意图**
-
-**输入**　保存原词、站点、时间和来源。把自然搜索与广告词分开，保留会改变含义的规格词。
-
-**操作**　统一大小写与多余空格，按用途、属性和意图标注。逐词核对商品资料。
-
-**示例结果**　`travel mug` 是品类词，`travel mug for office` 可用于办公场景。`leakproof travel mug` 涉及防漏性能，缺测试结果时暂不采用。没有搜索量和转化数据时只按相关性排序。
-
-<br clear="all">
-
-```sh
-python3 scripts/insights.py --route keyword-research
-```
-
-### 评论分析
-
-<a href="reviews.png"><img src="reviews.png" width="210" align="left" alt="手指旋开杯盖，露出杯口"></a>
-
-**从开盖动作定位清洗问题**
-
-**输入**　按变体记录评论 ID、正文和星级。样例只含 ID 和预设标签，适合复算计数。
-
-**操作**　重复 ID 只算一次，同一条评论可有多个主题。遇到标签冲突时回查原文。
-
-**示例结果**　22 条记录去重后剩 20 条，8 条提到难清洗，占 40%。样例缺原文，具体部位未知。拿到实物后分别记录清洗杯口、螺纹和杯盖所需的时间，核对是否有残留。
-
-<br clear="all">
-
-```sh
-python3 scripts/insights.py --route review-analysis
-python3 scripts/insights.py cup-sample.json
-```
-
-### 产品机会
-
-<a href="opportunity.png"><img src="opportunity.png" width="210" align="left" alt="帆布包旁的随行杯"></a>
-
-**为通勤杯打样设定停止条件**
-
-**输入**　收集目标用户的使用场景、同类产品的解决办法、供应商报价和预算。
-
-**操作**　假设每件实收 25 美元，货品、运费、平台、广告和预期退货成本合计 19 美元。每件剩 6 美元，固定投入 600 美元时需售出 100 件才能保本。成本升至 21 美元时需售出 150 件。
-
-**示例决策**　先做小样，验证拆盖后是否更省清洗时间。请 10 人分别清洗旧款和新款，记录耗时与残留。若少于 8 人用新款清洗更快，或新款残留增加，暂停扩量。通过后再核对订单量能否覆盖固定投入。
-
-<br clear="all">
-
-```sh
-python3 scripts/insights.py --route product-research
-```
 
 ## 输入和输出
 
