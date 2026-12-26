@@ -1,0 +1,46 @@
+{
+  "site": "US",
+  "period": "示例月",
+  "source": "虚构样例",
+  "products": [
+    {
+      "asin": "B000000001",
+      "brand": "A",
+      "sales": 40
+    },
+    {
+      "asin": "B000000002",
+      "brand": "B",
+      "sales": 30
+    },
+    {
+      "asin": "B000000003",
+      "brand": "C",
+      "sales": 20
+    },
+    {
+      "asin": "B000000004",
+      "brand": "D",
+      "sales": 10
+    }
+  ],
+  "reviews": [
+    {
+      "id": "r1",
+      "topics": [
+        "难清洗",
+        "难清洗"
+      ]
+    },
+    {
+      "id": "r1",
+      "topics": [
+        "难清洗"
+      ]
+    }
+  ],
+  "verified_facts": [
+    "杯盖可拆卸"
+  ],
+  "currency": "USD"
+}
