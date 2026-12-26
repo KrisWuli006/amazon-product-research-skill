@@ -1,0 +1,30 @@
+{
+  "site": "US",
+  "period": "示例月",
+  "source": "虚构随行杯样本，非真实市场数据",
+  "currency": "USD",
+  "sample_size": 12,
+  "missing_sales_or_brand": [],
+  "sample_cr3_pct": 80.0,
+  "unique_reviews": 20,
+  "topic_counts": {
+    "难清洗": 8,
+    "杯盖难拧": 5,
+    "杯身太宽": 4,
+    "携带不便": 3,
+    "颜色偏差": 2
+  },
+  "warnings": [],
+  "handoff": {
+    "verified_facts": [
+      "杯盖可拆卸"
+    ],
+    "research_hypotheses": [
+      "难清洗",
+      "杯盖难拧",
+      "杯身太宽",
+      "携带不便",
+      "颜色偏差"
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img">
+<title>评论主题</title>
+<rect x="0" y="0" width="1200" height="560" rx="30" fill="#F3F6FF"/>
+<g font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif">
+<text x="54" y="68" font-size="38" fill="#162342" font-weight="700" text-anchor="start">评论主题</text>
+<text x="54" y="114" font-size="24" fill="#52617B" font-weight="500" text-anchor="start">去重后 20 条评论 · 按主题计数（最多八项）</text>
+<text x="54" y="179" font-size="23" fill="#162342" font-weight="500" text-anchor="start">难清洗</text>
+<rect x="450" y="152" width="485" height="33" rx="12" fill="#DFE6F5"/>
+<rect x="450" y="152" width="485" height="33" rx="12" fill="#138477"/>
+<text x="1144" y="179" font-size="24" fill="#162342" font-weight="700" text-anchor="end">8 条</text>
+<text x="54" y="245" font-size="23" fill="#162342" font-weight="500" text-anchor="start">杯盖难拧</text>
+<rect x="450" y="218" width="485" height="33" rx="12" fill="#DFE6F5"/>
+<rect x="450" y="218" width="303" height="33" rx="12" fill="#138477"/>
+<text x="1144" y="245" font-size="24" fill="#162342" font-weight="700" text-anchor="end">5 条</text>
+<text x="54" y="311" font-size="23" fill="#162342" font-weight="500" text-anchor="start">杯身太宽</text>
+<rect x="450" y="284" width="485" height="33" rx="12" fill="#DFE6F5"/>
+<rect x="450" y="284" width="242" height="33" rx="12" fill="#138477"/>
+<text x="1144" y="311" font-size="24" fill="#162342" font-weight="700" text-anchor="end">4 条</text>
+<text x="54" y="377" font-size="23" fill="#162342" font-weight="500" text-anchor="start">携带不便</text>
+<rect x="450" y="350" width="485" height="33" rx="12" fill="#DFE6F5"/>
+<rect x="450" y="350" width="181" height="33" rx="12" fill="#138477"/>
+<text x="1144" y="377" font-size="24" fill="#162342" font-weight="700" text-anchor="end">3 条</text>
+<text x="54" y="443" font-size="23" fill="#162342" font-weight="500" text-anchor="start">颜色偏差</text>
+<rect x="450" y="416" width="485" height="33" rx="12" fill="#DFE6F5"/>
+<rect x="450" y="416" width="121" height="33" rx="12" fill="#138477"/>
+<text x="1144" y="443" font-size="24" fill="#162342" font-weight="700" text-anchor="end">2 条</text>
+<text x="54" y="523" font-size="22" fill="#52617B" font-weight="500" text-anchor="start">同一评论可涉及多个主题，主题计数之和可能超过评论总数。</text>
+</g></svg>

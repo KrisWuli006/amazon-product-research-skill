@@ -34,3 +34,7 @@ description: 研究亚马逊站点的商品、品类和市场机会。按 ASIN�
 用 Python 3.9+ 运行本目录 scripts/insights.py，输入 JSON 文件路径，输出 JSON 到标准输出。示例见references/example.json。支持评论归纳及品牌集中度；其他分析按上表执行。联合任务将 handoff 交给 commerce-visual-studio。只将自有商品资料证实的属性放入 verified_facts，竞品痛点只作为构图假设。
 
 商品样本必须声明 currency；行级 currency 和 period 省略时继承全局值。品牌按去空白、忽略大小写的原名聚合，不合并别名。检查 warnings，重叠主题须核实后再交接。
+
+## 离线图表报告
+
+需要图表时，在技能根目录运行 `python3 report.py cup-sample.json my-report`。将示例替换为用户的本地 JSON，使用新的输出目录。报告显示品牌销售额和评论主题，最多各八项，完整明细在 report.md。summary.json 的 handoff 仅用于传递已核实属性与研究假设。示例数据为虚构数据。

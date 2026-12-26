@@ -4,13 +4,58 @@
 
 **从 ASIN、品类或搜索词出发，核对竞品页面和评论，给出有证据的选品判断。**
 
-**先跑一个例子：** [查看输入](references/example.json) · [查看脚本](scripts/insights.py) · [运行测试](#测试)。在仓库根目录运行，离线可用，无需 API Key。
+**先跑一个例子：** [查看输入](cup-sample.json) · [查看报告](report.md) · [运行测试](#测试)。在仓库根目录运行，离线可用，无需 API Key。
 
 [![License](https://img.shields.io/github/license/KrisWuli006/amazon-market-insights?logo=github)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)](scripts/insights.py)
 [![Agent Skill](https://img.shields.io/badge/Agent-Skill-4359E6)](SKILL.md)
 
-## 选品案例 · 一只随行杯的竞品分析
+## 随行杯选品 · 从 12 个商品到一张详情图
+
+**美国站虚构样本** · 9 个品牌 · 22 条评论记录 · 统一周期与币种 USD。
+
+[原始样本](cup-sample.json) · [完整报告](report.md) · [计算结果](summary.json) · [报告脚本](report.py)
+
+### 竞争有多集中？
+
+![样本品牌销售额，前三名分别为 8000、5000、3000 美元](sales.svg)
+
+| 品牌 | 样本销售额（USD） | 占比 |
+| --- | ---: | ---: |
+| A | 8,000 | 40% |
+| B | 5,000 | 25% |
+| C | 3,000 | 15% |
+| 其余六个品牌 | 4,000 | 20% |
+
+品牌 A 的两款商品分别贡献 5,400 和 2,600 美元。按品牌汇总后，前三名合计 16,000 美元，占样本总额 20,000 美元的 **80%**。图中展示前八名，完整报告列出全部九个。要判断是否进入这个品类，还需核对样本覆盖率、历史趋势和实际成本。
+
+### 哪个问题值得先验证？
+
+![评论主题，难清洗 8 条，杯盖难拧 5 条，杯身太宽 4 条，携带不便 3 条，颜色偏差 2 条](reviews.svg)
+
+| 主题 | 去重评论数 | 占 20 条评论的比例 |
+| --- | ---: | ---: |
+| 难清洗 | 8 | 40% |
+| 杯盖难拧 | 5 | 25% |
+| 杯身太宽 | 4 | 20% |
+| 携带不便 | 3 | 15% |
+| 颜色偏差 | 2 | 10% |
+
+`r01` 和 `r02` 各重复一次。去重后保留 20 条，包含 12 条无标签评论。每条评论可以有多个主题，所以各行比例相加超过 100%。样例使用预先标注的主题。实际调研时，先查原文，区分杯口、螺纹和密封圈的清洁问题。
+
+### 离线复算
+
+```sh
+python3 report.py cup-sample.json my-report
+python3 -B test_report.py
+```
+
+新目录 `my-report/` 包含两张 SVG、Markdown 报告和 JSON 摘要。目录已存在时拒绝覆盖。换成自己的数据时，复制样本并填写来源、周期、币种与商品。删掉一个销售额再运行，报告会列出缺失项并停止计算前三名份额。混用币种或重复 ASIN 会报错。
+
+<details>
+<summary>四品牌小样本与去重示例</summary>
+
+
 
 > **样本前三品牌占 90%**。同一条评论出现两次，去重后只算一条。以下使用[虚构样本](references/example.json)，不代表真实市场份额。
 
@@ -71,9 +116,11 @@ python3 scripts/insights.py references/example.json
 
 </details>
 
+</details>
+
 ## 两个技能怎么配合
 
-把「难清洗」留在研究记录中。确认自家杯盖确实可拆卸后，才把「杯盖可拆卸」交给视觉技能，安排开盖特写和分离展示。 [查看随行杯六张案例图](https://github.com/KrisWuli006/commerce-visual-studio)
+把「难清洗」留在研究记录中。确认自家杯盖确实可拆卸后，才把「杯盖可拆卸」交给视觉技能，安排开盖特写和分离展示。 [查看随行杯九张案例图](https://github.com/KrisWuli006/commerce-visual-studio)
 
 ## 安装
 
@@ -109,6 +156,7 @@ python3 scripts/insights.py --route review-analysis
 
 ```sh
 python3 -B test_insights.py
+python3 -B test_report.py
 ```
 
 ## 许可

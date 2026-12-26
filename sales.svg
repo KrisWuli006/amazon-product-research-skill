@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="758" viewBox="0 0 1200 758" role="img">
+<title>品牌销售额</title>
+<rect x="0" y="0" width="1200" height="758" rx="30" fill="#F3F6FF"/>
+<g font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif">
+<text x="54" y="68" font-size="38" fill="#162342" font-weight="700" text-anchor="start">品牌销售额</text>
+<text x="54" y="114" font-size="24" fill="#52617B" font-weight="500" text-anchor="start">样本 12 个商品 · 前三品牌份额 80.00%</text>
+<text x="54" y="179" font-size="23" fill="#162342" font-weight="500" text-anchor="start">a</text>
+<rect x="450" y="152" width="485" height="33" rx="12" fill="#DFE6F5"/>
+<rect x="450" y="152" width="485" height="33" rx="12" fill="#415AE8"/>
+<text x="1144" y="179" font-size="24" fill="#162342" font-weight="700" text-anchor="end">8,000 USD</text>
+<text x="54" y="245" font-size="23" fill="#162342" font-weight="500" text-anchor="start">b</text>
+<rect x="450" y="218" width="485" height="33" rx="12" fill="#DFE6F5"/>
+<rect x="450" y="218" width="303" height="33" rx="12" fill="#415AE8"/>
+<text x="1144" y="245" font-size="24" fill="#162342" font-weight="700" text-anchor="end">5,000 USD</text>
+<text x="54" y="311" font-size="23" fill="#162342" font-weight="500" text-anchor="start">c</text>
+<rect x="450" y="284" width="485" height="33" rx="12" fill="#DFE6F5"/>
+<rect x="450" y="284" width="181" height="33" rx="12" fill="#415AE8"/>
+<text x="1144" y="311" font-size="24" fill="#162342" font-weight="700" text-anchor="end">3,000 USD</text>
+<text x="54" y="377" font-size="23" fill="#162342" font-weight="500" text-anchor="start">d</text>
+<rect x="450" y="350" width="485" height="33" rx="12" fill="#DFE6F5"/>
+<rect x="450" y="350" width="60" height="33" rx="12" fill="#415AE8"/>
+<text x="1144" y="377" font-size="24" fill="#162342" font-weight="700" text-anchor="end">1,000 USD</text>
+<text x="54" y="443" font-size="23" fill="#162342" font-weight="500" text-anchor="start">e</text>
+<rect x="450" y="416" width="485" height="33" rx="12" fill="#DFE6F5"/>
+<rect x="450" y="416" width="54" height="33" rx="12" fill="#415AE8"/>
+<text x="1144" y="443" font-size="24" fill="#162342" font-weight="700" text-anchor="end">900 USD</text>
+<text x="54" y="509" font-size="23" fill="#162342" font-weight="500" text-anchor="start">f</text>
+<rect x="450" y="482" width="485" height="33" rx="12" fill="#DFE6F5"/>
+<rect x="450" y="482" width="42" height="33" rx="12" fill="#415AE8"/>
+<text x="1144" y="509" font-size="24" fill="#162342" font-weight="700" text-anchor="end">700 USD</text>
+<text x="54" y="575" font-size="23" fill="#162342" font-weight="500" text-anchor="start">g</text>
+<rect x="450" y="548" width="485" height="33" rx="12" fill="#DFE6F5"/>
+<rect x="450" y="548" width="36" height="33" rx="12" fill="#415AE8"/>
+<text x="1144" y="575" font-size="24" fill="#162342" font-weight="700" text-anchor="end">600 USD</text>
+<text x="54" y="641" font-size="23" fill="#162342" font-weight="500" text-anchor="start">h</text>
+<rect x="450" y="614" width="485" height="33" rx="12" fill="#DFE6F5"/>
+<rect x="450" y="614" width="30" height="33" rx="12" fill="#415AE8"/>
+<text x="1144" y="641" font-size="24" fill="#162342" font-weight="700" text-anchor="end">500 USD</text>
+<text x="54" y="721" font-size="22" fill="#52617B" font-weight="500" text-anchor="start">仅代表所选样本，不外推至整个市场。 图示前八名，完整排名见明细。</text>
+</g></svg>
