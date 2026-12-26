@@ -128,18 +128,68 @@ python3 scripts/insights.py references/example.json
 
 ## 五条研究主线
 
-| 任务 | 流程 | 操作清单 |
-| --- | --- | --- |
-| 单品拆解 | amazon-analyse | [查看清单](references/amazon-analyse.md) |
-| 品类筛选 | category-selection | [查看清单](references/category-selection.md) |
-| 搜索词 | keyword-research | [查看清单](references/keyword-research.md) |
-| 评论分析 | review-analysis | [查看清单](references/review-analysis.md) |
-| 产品机会 | product-research | [查看清单](references/product-research.md) |
+**从你手里的资料开始。** 只有一个商品页就做单品拆解。有一组同周期销售数据就看品类。拿到词表或评论，分别研究搜索意图和使用问题。准备打样时，再把需求和成本放在一起算。
 
-例如，先看评论分析的检查清单：
+| 你想回答的问题 | 需要准备 | 操作清单 |
+| --- | --- | --- |
+| [这款杯子有哪些承诺能核实？](#单品拆解) | ASIN、变体、页面快照 | [amazon-analyse](references/amazon-analyse.md) |
+| [这个品类的销售集中在哪些品牌？](#品类筛选) | 取样规则、品牌、销售额、周期、币种 | [category-selection](references/category-selection.md) |
+| [买家用什么词找这款杯子？](#搜索词研究) | 原始词表、来源、商品属性 | [keyword-research](references/keyword-research.md) |
+| [买家提到的清洗问题出在哪里？](#评论分析) | 评论 ID、正文、星级、变体 | [review-analysis](references/review-analysis.md) |
+| [是否值得打样？](#产品机会) | 需求证据、报价、预算、最低利润要求 | [product-research](references/product-research.md) |
+
+以下五个例子沿用同一款随行杯。四张图来自[配套视觉项目](https://github.com/KrisWuli006/commerce-visual-studio)，品类对比图为本页新增。均为 AI 案例，点击可放大。销售额和评论计数来自[虚构样本](cup-sample.json)，搜索词、文案与成本另作演示。每条命令在仓库根目录运行，`--route` 打开核对清单，分析示例展示如何填写结论。
+
+### 单品拆解
+
+| 商品外观 | 检查一条承诺 |
+| :---: | :--- |
+| <a href="listing.png"><img src="listing.png" width="220" alt="奶白色直筒杯与浅木纹盖圈"></a> | **输入**　记录站点、采集日期、ASIN 和颜色规格。保存标题、主图、五点描述和详情页，确认评论对应同一变体。<br><br>**操作**　逐条对照文案与图片。把能看见的结构、需要规格表确认的材料和需要实测的性能分别登记。<br><br>**示例结果**　假设标题写「木质杯盖」。图中只能看到木纹，材质待核实。若页面写「杯盖可拆卸」，补一张杯盖与杯身分开的照片，并用实物确认拆装方式。 |
+
+```sh
+python3 scripts/insights.py --route amazon-analyse
+```
+
+### 品类筛选
+
+| 三款随行杯 | 先确定哪些商品可比 |
+| :---: | :--- |
+| <a href="category.png"><img src="category.png" width="220" alt="三种不同造型的随行杯"></a> | **输入**　限定美国站、同一月份、美元销售额。图中三款杯子可按用途初筛，再核对容量和价格带。记录纳入条件，排除替换杯盖等配件。<br><br>**操作**　按品牌汇总各个商品的销售额，确认每个 ASIN 只出现一次。计算前三品牌总额占样本总额的比例。<br><br>**示例结果**　12 个商品归入 9 个品牌，前三名占 80%。缺少上期数据和成本，先补历史销量及报价。删去任一销售额后，脚本会列出缺失项，份额返回 `null`。 |
+
+```sh
+python3 scripts/insights.py --route category-selection
+python3 report.py cup-sample.json category-report
+```
+
+### 搜索词研究
+
+| 办公场景 | 从原词判断买家意图 |
+| :---: | :--- |
+| <a href="keywords.png"><img src="keywords.png" width="220" alt="书桌旁的随行杯"></a> | **输入**　保存原词、站点、时间和来源。把自然搜索与广告词分开，保留会改变含义的规格词。<br><br>**操作**　统一大小写与多余空格，按用途、属性和意图标注。逐词核对商品资料。<br><br>**示例结果**　`travel mug` 是品类词，`travel mug for office` 可用于办公场景。`leakproof travel mug` 涉及防漏性能，缺测试结果时暂不采用。没有搜索量和转化数据时只按相关性排序。 |
+
+```sh
+python3 scripts/insights.py --route keyword-research
+```
+
+### 评论分析
+
+| 开盖动作 | 从标签回查原文 |
+| :---: | :--- |
+| <a href="reviews.png"><img src="reviews.png" width="220" alt="手指旋开杯盖，露出杯口"></a> | **输入**　按变体记录评论 ID、正文和星级。样例只含 ID 和预设标签，适合复算计数。<br><br>**操作**　重复 ID 只算一次，同一条评论可有多个主题。遇到标签冲突时回查原文。<br><br>**示例结果**　22 条记录去重后剩 20 条，8 条提到难清洗，占 40%。样例缺原文，具体部位未知。拿到实物后分别记录清洗杯口、螺纹和杯盖所需的时间，核对是否有残留。 |
 
 ```sh
 python3 scripts/insights.py --route review-analysis
+python3 scripts/insights.py cup-sample.json
+```
+
+### 产品机会
+
+| 外出场景 | 给打样设一个停止条件 |
+| :---: | :--- |
+| <a href="opportunity.png"><img src="opportunity.png" width="220" alt="帆布包旁的随行杯"></a> | **输入**　收集目标用户的使用场景、同类产品的解决办法、供应商报价和预算。<br><br>**操作**　假设每件实收 25 美元，货品、运费、平台、广告和预期退货成本合计 19 美元。每件剩 6 美元，固定投入 600 美元时需售出 100 件才能保本。成本升至 21 美元时需售出 150 件。<br><br>**示例决策**　先做小样，验证拆盖后是否更省清洗时间。请 10 人分别清洗旧款和新款，记录耗时与残留。若少于 8 人用新款清洗更快，或新款残留增加，暂停扩量。通过后再核对订单量能否覆盖固定投入。 |
+
+```sh
+python3 scripts/insights.py --route product-research
 ```
 
 ## 输入和输出
